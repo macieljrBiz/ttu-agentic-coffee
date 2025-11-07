@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Contoso Coffee and Tea{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Welcome to Contoso Coffee & Tea</h1>
+            <p>Discover the finest selection of premium coffees and teas from around the world</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('products') }}" class="btn btn-primary">Shop Now</a>
+                <a href="{{ url_for('service') }}" class="btn btn-secondary">Pre-Order Beverage</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if session.user_id and ai_recommendation %}
+<section class="ai-recommendation">
+    <div class="container">
+        <div class="recommendation-card">
+            <div class="recommendation-header">
+                <span class="ai-badge">✨ AI Powered</span>
+                <h2>Personalized for You, {{ session.username }}</h2>
+            </div>
+            <div class="recommendation-content">
+                <p>{{ ai_recommendation }}</p>
+            </div>
+            <div class="recommendation-footer">
+                <a href="{{ url_for('products') }}" class="btn btn-primary">Explore Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="features">
+    <div class="container">
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Selection</h3>
+                <p>Sourced from the best coffee and tea regions worldwide</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Organic & Fair Trade</h3>
+                <p>Sustainably grown and ethically sourced products</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Fresh products delivered right to your door</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Premium Quality</h3>
+                <p>Hand-selected beans and leaves for the perfect cup</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if featured_products %}
+<section class="featured-products">
+    <div class="container">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image }}" alt="{{ product.name }}" onerror="this.src='/static/images/placeholder.jpg'">
+                    {% if product.stock < 20 %}
+                    <span class="badge badge-warning">Low Stock</span>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description[:80] }}...</p>
+                    <div class="product-footer">
+                        <span class="price">${{ "%.2f"|format(product.price) }}</span>
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-small">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a href="{{ url_for('products') }}" class="btn btn-primary">View All Products</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Join Our Coffee & Tea Community</h2>
+            <p>Get exclusive offers, new product updates, and brewing tips delivered to your inbox</p>
+            {% if not session.user_id %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Sign Up Now</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

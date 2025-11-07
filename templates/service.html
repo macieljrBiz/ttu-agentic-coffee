@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Pre-Order Service - Contoso Coffee and Tea{% endblock %}
+
+{% block content %}
+<section class="service-section">
+    <div class="container">
+        <h1>Pre-Order Your Beverage</h1>
+        <p class="service-intro">Skip the wait! Order ahead and pick up your favorite drink at our store.</p>
+        
+        <div class="service-container">
+            <form method="POST" action="{{ url_for('service') }}" class="service-form">
+                <div class="form-group">
+                    <label for="beverage">Select Beverage</label>
+                    <select id="beverage" name="beverage" required>
+                        <option value="">Choose a beverage...</option>
+                        <optgroup label="Coffee">
+                            <option value="Espresso">Espresso</option>
+                            <option value="Americano">Americano</option>
+                            <option value="Latte">Latte</option>
+                            <option value="Cappuccino">Cappuccino</option>
+                            <option value="Mocha">Mocha</option>
+                            <option value="Cold Brew">Cold Brew</option>
+                        </optgroup>
+                        <optgroup label="Tea">
+                            <option value="Earl Grey">Earl Grey</option>
+                            <option value="Green Tea">Green Tea</option>
+                            <option value="Chamomile">Chamomile</option>
+                            <option value="Peppermint">Peppermint</option>
+                            <option value="Chai Latte">Chai Latte</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Size</label>
+                    <div class="size-options">
+                        <label class="radio-option">
+                            <input type="radio" name="size" value="small" required>
+                            <span class="radio-label">Small - $3.99</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="size" value="medium" checked>
+                            <span class="radio-label">Medium - $4.99</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="size" value="large">
+                            <span class="radio-label">Large - $5.99</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pickup_time">Pickup Time</label>
+                    <input type="time" id="pickup_time" name="pickup_time" required min="08:00" max="20:00">
+                    <small>Store hours: 8:00 AM - 8:00 PM</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="special_instructions">Special Instructions (Optional)</label>
+                    <textarea id="special_instructions" name="special_instructions" rows="3" placeholder="Extra hot, no sugar, almond milk, etc."></textarea>
+                </div>
+                
+                {% if session.user_id %}
+                <button type="submit" class="btn btn-primary btn-block">Place Pre-Order</button>
+                {% else %}
+                <div class="login-prompt">
+                    <p>Please <a href="{{ url_for('login') }}">login</a> to place a pre-order.</p>
+                </div>
+                {% endif %}
+            </form>
+            
+            <div class="service-info">
+                <h3>How It Works</h3>
+                <div class="info-steps">
+                    <div class="info-step">
+                        <div class="step-number">1</div>
+                        <p>Select your beverage and size</p>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">2</div>
+                        <p>Choose your pickup time</p>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">3</div>
+                        <p>Submit your order</p>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">4</div>
+                        <p>Pick up at the counter - no waiting!</p>
+                    </div>
+                </div>
+                
+                <div class="service-benefits">
+                    <h4>Benefits</h4>
+                    <ul>
+                        <li>✓ Skip the line</li>
+                        <li>✓ Your drink ready when you arrive</li>
+                        <li>✓ Customize your order</li>
+                        <li>✓ Perfect for busy mornings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/service.js') }}"></script>
+{% endblock %}

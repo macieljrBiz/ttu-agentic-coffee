@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmation - Contoso Coffee and Tea{% endblock %}
+
+{% block content %}
+<section class="confirmation-section">
+    <div class="container">
+        <div class="confirmation-container">
+            <div class="confirmation-icon">✓</div>
+            <h1>Order Confirmed!</h1>
+            <p class="confirmation-message">Thank you for your order. Your order has been successfully placed.</p>
+            
+            <div class="order-details">
+                <h2>Order Details</h2>
+                <div class="order-info">
+                    <p><strong>Order Number:</strong> #{{ order.id }}</p>
+                    <p><strong>Order Date:</strong> {{ order.created_at[:10] }}</p>
+                    <p><strong>Status:</strong> <span class="status-badge">{{ order.status|capitalize }}</span></p>
+                    {% if order.shipping_address %}
+                    <p><strong>Shipping Address:</strong> {{ order.shipping_address }}</p>
+                    {% endif %}
+                </div>
+                
+                <h3>Order Items</h3>
+                <table class="order-items-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order['items'] %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>${{ "%.2f"|format(item.price) }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>${{ "%.2f"|format(item.subtotal) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-right"><strong>Total:</strong></td>
+                            <td><strong>${{ "%.2f"|format(order.total) }}</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            
+            <div class="confirmation-actions">
+                <a href="{{ url_for('orders') }}" class="btn btn-primary">View All Orders</a>
+                <a href="{{ url_for('products') }}" class="btn btn-secondary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

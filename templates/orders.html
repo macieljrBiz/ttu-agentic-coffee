@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders - Contoso Coffee and Tea{% endblock %}
+
+{% block content %}
+<section class="orders-section">
+    <div class="container">
+        <h1>My Orders</h1>
+        
+        {% if orders %}
+        <div class="orders-container">
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="order-number">
+                        <strong>Order #{{ order.id }}</strong>
+                        <span class="order-date">{{ order.created_at[:10] }}</span>
+                    </div>
+                    <span class="status-badge status-{{ order.status }}">{{ order.status|capitalize }}</span>
+                </div>
+                <div class="order-body">
+                    {% if order.type == 'pre-order' %}
+                    <div class="order-type">
+                        <span class="badge-info">☕ Pre-Order</span>
+                        {% if order.pickup_time %}
+                        <p><strong>Pickup Time:</strong> {{ order.pickup_time }}</p>
+                        {% endif %}
+                        {% if order.special_instructions %}
+                        <p><strong>Special Instructions:</strong> {{ order.special_instructions }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="order-items">
+                        <h4>Items:</h4>
+                        <ul>
+                            {% for item in order['items'] %}
+                            <li>{{ item.name }} - ${{ "%.2f"|format(item.price) }} × {{ item.quantity }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    {% if order.shipping_address %}
+                    <p class="order-address"><strong>Shipping to:</strong> {{ order.shipping_address }}</p>
+                    {% endif %}
+                </div>
+                <div class="order-footer">
+                    <span class="order-total">Total: ${{ "%.2f"|format(order.total) }}</span>
+                    {% if order.type != 'pre-order' %}
+                    <a href="{{ url_for('order_confirmation', order_id=order.id) }}" class="btn btn-small">View Details</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-orders">
+            <p>You haven't placed any orders yet.</p>
+            <a href="{{ url_for('products') }}" class="btn btn-primary">Start Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

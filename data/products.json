@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Ethiopian Yirgacheffe",
+    "category": "coffee",
+    "description": "A light-bodied coffee with floral and citrus notes. Sourced from the highlands of Ethiopia.",
+    "price": 16.99,
+    "image": "/static/images/ethiopian-coffee.jpg",
+    "featured": true,
+    "stock": 50
+  },
+  {
+    "id": 2,
+    "name": "Colombian Supremo",
+    "category": "coffee",
+    "description": "Medium-bodied with a sweet, caramel flavor and a smooth finish. Grown in the mountains of Colombia.",
+    "price": 14.99,
+    "image": "/static/images/colombian-coffee.jpg",
+    "featured": true,
+    "stock": 45
+  },
+  {
+    "id": 3,
+    "name": "Italian Espresso Roast",
+    "category": "coffee",
+    "description": "Dark roast with bold, intense flavor. Perfect for espresso lovers.",
+    "price": 15.99,
+    "image": "/static/images/espresso-roast.jpg",
+    "featured": false,
+    "stock": 60
+  },
+  {
+    "id": 4,
+    "name": "Organic Earl Grey",
+    "category": "tea",
+    "description": "Classic black tea infused with bergamot oil. Elegant and aromatic.",
+    "price": 12.99,
+    "image": "/static/images/earl-grey.jpg",
+    "featured": true,
+    "stock": 75
+  },
+  {
+    "id": 5,
+    "name": "Japanese Sencha Green Tea",
+    "category": "tea",
+    "description": "Premium green tea with a fresh, grassy flavor and natural sweetness.",
+    "price": 13.99,
+    "image": "/static/images/sencha-tea.jpg",
+    "featured": false,
+    "stock": 40
+  },
+  {
+    "id": 6,
+    "name": "Chamomile Herbal Tea",
+    "category": "tea",
+    "description": "Caffeine-free herbal tea with calming properties. Perfect for evening relaxation.",
+    "price": 10.99,
+    "image": "/static/images/chamomile-tea.jpg",
+    "featured": false,
+    "stock": 55
+  },
+  {
+    "id": 7,
+    "name": "Peppermint Tea",
+    "category": "tea",
+    "description": "Refreshing herbal tea with pure peppermint leaves. Naturally caffeine-free.",
+    "price": 11.99,
+    "image": "/static/images/peppermint-tea.jpg",
+    "featured": false,
+    "stock": 50
+  },
+  {
+    "id": 8,
+    "name": "French Press Coffee Maker",
+    "category": "accessories",
+    "description": "High-quality stainless steel French press. Makes 4 cups of perfect coffee.",
+    "price": 34.99,
+    "image": "/static/images/french-press.jpg",
+    "featured": false,
+    "stock": 25
+  },
+  {
+    "id": 9,
+    "name": "Ceramic Tea Set",
+    "category": "accessories",
+    "description": "Beautiful handcrafted ceramic teapot with 4 matching cups.",
+    "price": 49.99,
+    "image": "/static/images/tea-set.jpg",
+    "featured": false,
+    "stock": 15
+  },
+  {
+    "id": 10,
+    "name": "Coffee Bean Grinder",
+    "category": "accessories",
+    "description": "Electric burr grinder for consistent, fresh coffee grounds.",
+    "price": 79.99,
+    "image": "/static/images/grinder.jpg",
+    "featured": false,
+    "stock": 20
+  }
+]

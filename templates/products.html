@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Products - Contoso Coffee and Tea{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="container">
+        <h1>Our Products</h1>
+        
+        <div class="filter-bar">
+            <a href="{{ url_for('products', category='all') }}" class="filter-btn {% if current_category == 'all' %}active{% endif %}">All</a>
+            <a href="{{ url_for('products', category='coffee') }}" class="filter-btn {% if current_category == 'coffee' %}active{% endif %}">Coffee</a>
+            <a href="{{ url_for('products', category='tea') }}" class="filter-btn {% if current_category == 'tea' %}active{% endif %}">Tea</a>
+            <a href="{{ url_for('products', category='accessories') }}" class="filter-btn {% if current_category == 'accessories' %}active{% endif %}">Accessories</a>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image }}" alt="{{ product.name }}" onerror="this.src='/static/images/placeholder.jpg'">
+                    {% if product.stock == 0 %}
+                    <span class="badge badge-danger">Out of Stock</span>
+                    {% elif product.stock < 20 %}
+                    <span class="badge badge-warning">Low Stock</span>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-category">{{ product.category|capitalize }}</p>
+                    <p class="product-description">{{ product.description[:100] }}...</p>
+                    <div class="product-footer">
+                        <span class="price">${{ "%.2f"|format(product.price) }}</span>
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-small">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="no-products">No products found in this category.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

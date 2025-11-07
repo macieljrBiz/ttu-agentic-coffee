@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "username": "demo",
+    "email": "demo@contoso.com",
+    "password": "scrypt:32768:8:1$ILLouZpUg9JzuIC1$91188011fcd216fd16771e5b2f7960e935a5b86180f415087be3fee0099aa06c0a4e11ad5cab4d4fe8af4167d434a9f3e6b13c2ea55631fc5194ed97dbec3cb4",
+    "created_at": "2025-01-01T10:00:00"
+  },
+  {
+    "id": 2,
+    "username": "john_doe",
+    "email": "john@example.com",
+    "password": "scrypt:32768:8:1$WnuG6OHaEtuQe7yR$2a5e8ac337fd211e31cdb9b7b7bb5f0a2d808a7596e553253a439a3e5ab9538b7fa197c7f99a49291382f39e1440881b9d3ef8c08bf5a55a7bb923edc1d1e187",
+    "created_at": "2025-01-15T14:30:00"
+  }
+]
